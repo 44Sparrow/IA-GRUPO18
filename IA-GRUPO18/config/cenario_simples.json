@@ -51,5 +51,19 @@
       "valor": 100,
       "recolhido": false
     }
+  ],
+  "eventos": [
+    {
+      "instante": 2,
+      "origem": "corredor_3",
+      "destino": "corredor_4",
+      "disponivel": false
+    },
+    {
+      "instante": 5,
+      "origem": "corredor_3",
+      "destino": "corredor_4",
+      "disponivel": true
+    }
   ]
 }

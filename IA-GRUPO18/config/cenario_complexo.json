@@ -1,0 +1,72 @@
+{
+    "nome": "Cenario Complexo",
+    "dimensoes": {
+        "largura": 7,
+        "altura": 7
+    },
+    "locais": [
+        {"id": "entrada", "tipo": "entrada", "posicao": {"x": 0, "y": 3}},
+        {"id": "corredor_1", "tipo": "corredor", "posicao": {"x": 1, "y": 3}},
+        {"id": "cruzamento", "tipo": "corredor", "posicao": {"x": 2, "y": 3}},
+        {"id": "corredor_central_1", "tipo": "corredor", "posicao": {"x": 3, "y": 3}},
+        {"id": "corredor_central_2", "tipo": "corredor", "posicao": {"x": 4, "y": 3}},
+        {"id": "corredor_saida", "tipo": "corredor", "posicao": {"x": 5, "y": 3}},
+        {"id": "saida", "tipo": "saida", "posicao": {"x": 6, "y": 3}},
+        {"id": "corredor_norte_1", "tipo": "corredor", "posicao": {"x": 2, "y": 2}},
+        {"id": "corredor_norte_2", "tipo": "corredor", "posicao": {"x": 3, "y": 2}},
+        {"id": "corredor_norte_3", "tipo": "corredor", "posicao": {"x": 4, "y": 2}},
+        {"id": "sala_bens_norte", "tipo": "sala", "posicao": {"x": 3, "y": 1}},
+        {"id": "corredor_sul_1", "tipo": "corredor", "posicao": {"x": 2, "y": 4}},
+        {"id": "corredor_sul_2", "tipo": "corredor", "posicao": {"x": 3, "y": 4}},
+        {"id": "corredor_sul_3", "tipo": "corredor", "posicao": {"x": 4, "y": 4}},
+        {"id": "sala_bens_sul", "tipo": "sala", "posicao": {"x": 3, "y": 5}}
+    ],
+    "ligacoes": [
+        {"origem": "entrada", "destino": "corredor_1", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_1", "destino": "cruzamento", "custo": 1, "bidirecional": true},
+        {"origem": "cruzamento", "destino": "corredor_central_1", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_central_1", "destino": "corredor_central_2", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_central_2", "destino": "corredor_saida", "custo": 2, "bidirecional": true},
+        {"origem": "corredor_saida", "destino": "saida", "custo": 1, "bidirecional": true},
+        {"origem": "cruzamento", "destino": "corredor_norte_1", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_norte_1", "destino": "corredor_norte_2", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_norte_2", "destino": "corredor_norte_3", "custo": 2, "bidirecional": true},
+        {"origem": "corredor_norte_3", "destino": "corredor_central_2", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_norte_2", "destino": "sala_bens_norte", "custo": 1, "bidirecional": true},
+        {"origem": "cruzamento", "destino": "corredor_sul_1", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_sul_1", "destino": "corredor_sul_2", "custo": 2, "bidirecional": true},
+        {"origem": "corredor_sul_2", "destino": "corredor_sul_3", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_sul_3", "destino": "corredor_central_2", "custo": 1, "bidirecional": true},
+        {"origem": "corredor_sul_2", "destino": "sala_bens_sul", "custo": 1, "bidirecional": true}
+    ],
+    "portas": [
+        {
+          "id": "porta_central",
+          "origem": "corredor_central_1",
+          "destino": "corredor_central_2",
+          "aberta": true
+        }
+    ],
+    "barreiras": [
+        {
+            "id": "barreira_sul",
+            "origem": "corredor_sul_2",
+            "destino": "corredor_sul_3",
+            "ativa": false
+        }
+    ],
+    "estacoes_recarga": [
+        {"id": "recarga_entrada", "local": "corredor_1"},
+        {"id": "recarga_saida", "local": "corredor_saida"}
+    ],
+    "bens": [
+        {"id": "bem_norte", "local": "sala_bens_norte", "valor": 200, "recolhido": false},
+        {"id": "bem_sul", "local": "sala_bens_sul", "valor": 120, "recolhido": false}
+    ],
+    "eventos": [
+        {"instante": 2, "origem": "corredor_central_1", "destino": "corredor_central_2", "disponivel": false},
+        {"instante": 4, "origem": "corredor_sul_2", "destino": "corredor_sul_3", "disponivel": false},
+        {"instante": 6, "origem": "corredor_central_1", "destino": "corredor_central_2", "disponivel": true},
+        {"instante": 8, "origem": "corredor_sul_2", "destino": "corredor_sul_3", "disponivel": true}
+    ]
+}
