@@ -5,7 +5,7 @@ class Grafo:
     def __init__(self):
         self.locais = {}
         self.ligacoes = {}
-        self.elementosdinamicos = {}
+        self.elementos_dinamicos = {}
         self.fechos = {}
         self.instante = 0
 
@@ -13,7 +13,7 @@ class Grafo:
     def carregar_json(cls, caminho):
         with open(caminho, "r", encoding="utf-8") as arquivo:
             dados = json.load(arquivo)
-        return cls._carregar_dados(dados)
+        return cls.carregar_dados(dados)
 
     @classmethod
     def carregar_dados(cls, dados):
