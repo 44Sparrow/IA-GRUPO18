@@ -1,0 +1,79 @@
+{
+  "nome": "Cenario Medio Dinamico",
+  "dimensoes": {
+    "largura": 8,
+    "altura": 8
+  },
+  "locais": [
+    {"id": "entrada", "tipo": "entrada", "posicao": {"x": 0, "y": 4}},
+    {"id": "c1", "tipo": "corredor", "posicao": {"x": 1, "y": 4}},
+    {"id": "c2", "tipo": "corredor", "posicao": {"x": 2, "y": 4}},
+    {"id": "c3", "tipo": "corredor", "posicao": {"x": 3, "y": 4}},
+    {"id": "c4", "tipo": "corredor", "posicao": {"x": 4, "y": 4}},
+    {"id": "c5", "tipo": "corredor", "posicao": {"x": 5, "y": 4}},
+    {"id": "c6", "tipo": "corredor", "posicao": {"x": 6, "y": 4}},
+    {"id": "n1", "tipo": "corredor", "posicao": {"x": 2, "y": 2}},
+    {"id": "n2", "tipo": "corredor", "posicao": {"x": 4, "y": 2}},
+    {"id": "n3", "tipo": "corredor", "posicao": {"x": 6, "y": 2}},
+    {"id": "s1", "tipo": "corredor", "posicao": {"x": 2, "y": 6}},
+    {"id": "s2", "tipo": "corredor", "posicao": {"x": 4, "y": 6}},
+    {"id": "s3", "tipo": "corredor", "posicao": {"x": 6, "y": 6}},
+    {"id": "sala_1", "tipo": "sala", "posicao": {"x": 2, "y": 1}},
+    {"id": "sala_2", "tipo": "sala", "posicao": {"x": 4, "y": 1}},
+    {"id": "sala_3", "tipo": "sala", "posicao": {"x": 4, "y": 7}},
+    {"id": "saida_norte", "tipo": "saida", "posicao": {"x": 7, "y": 2}},
+    {"id": "saida_sul", "tipo": "saida", "posicao": {"x": 7, "y": 6}}
+  ],
+  "ligacoes": [
+    {"origem": "entrada", "destino": "c1", "custo": 1, "bidirecional": true},
+    {"origem": "c1", "destino": "c2", "custo": 1, "bidirecional": true},
+    {"origem": "c2", "destino": "c3", "custo": 1, "bidirecional": true},
+    {"origem": "c3", "destino": "c4", "custo": 1, "bidirecional": true},
+    {"origem": "c4", "destino": "c5", "custo": 1, "bidirecional": true},
+    {"origem": "c5", "destino": "c6", "custo": 1, "bidirecional": true},
+    {"origem": "c2", "destino": "n1", "custo": 2, "bidirecional": true},
+    {"origem": "n1", "destino": "n2", "custo": 2, "bidirecional": true},
+    {"origem": "n2", "destino": "n3", "custo": 2, "bidirecional": true},
+    {"origem": "n3", "destino": "saida_norte", "custo": 1, "bidirecional": true},
+    {"origem": "c4", "destino": "n2", "custo": 2, "bidirecional": true},
+    {"origem": "c6", "destino": "n3", "custo": 2, "bidirecional": true},
+    {"origem": "c2", "destino": "s1", "custo": 2, "bidirecional": true},
+    {"origem": "s1", "destino": "s2", "custo": 2, "bidirecional": true},
+    {"origem": "s2", "destino": "s3", "custo": 2, "bidirecional": true},
+    {"origem": "s3", "destino": "saida_sul", "custo": 1, "bidirecional": true},
+    {"origem": "c4", "destino": "s2", "custo": 2, "bidirecional": true},
+    {"origem": "c6", "destino": "s3", "custo": 2, "bidirecional": true},
+    {"origem": "n1", "destino": "sala_1", "custo": 1, "bidirecional": true},
+    {"origem": "n2", "destino": "sala_2", "custo": 1, "bidirecional": true},
+    {"origem": "s2", "destino": "sala_3", "custo": 1, "bidirecional": true}
+  ],
+  "portas": [
+    {"id": "porta_central_1", "origem": "c3", "destino": "c4", "aberta": true},
+    {"id": "porta_norte", "origem": "n2", "destino": "n3", "aberta": true}
+  ],
+  "barreiras": [
+    {"id": "barreira_sul_1", "origem": "s1", "destino": "s2", "ativa": false},
+    {"id": "barreira_central_2", "origem": "c5", "destino": "c6", "ativa": false}
+  ],
+  "estacoes_recarga": [
+    {"id": "recarga_1", "local": "c1"},
+    {"id": "recarga_2", "local": "c5"}
+  ],
+  "bens": [
+    {"id": "bem_1", "local": "sala_1", "valor": 150, "recolhido": false},
+    {"id": "bem_2", "local": "sala_2", "valor": 300, "recolhido": false},
+    {"id": "bem_3", "local": "sala_3", "valor": 200, "recolhido": false}
+  ],
+  "eventos": [
+    {"instante": 2, "origem": "c3", "destino": "c4", "disponivel": false},
+    {"instante": 3, "origem": "n2", "destino": "n3", "disponivel": false},
+    {"instante": 4, "origem": "s1", "destino": "s2", "disponivel": false},
+    {"instante": 5, "origem": "c3", "destino": "c4", "disponivel": true},
+    {"instante": 6, "origem": "c5", "destino": "c6", "disponivel": false},
+    {"instante": 7, "origem": "n2", "destino": "n3", "disponivel": true},
+    {"instante": 8, "origem": "c3", "destino": "c4", "disponivel": false},
+    {"instante": 9, "origem": "s1", "destino": "s2", "disponivel": true},
+    {"instante": 10, "origem": "c5", "destino": "c6", "disponivel": true},
+    {"instante": 11, "origem": "c3", "destino": "c4", "disponivel": true}
+  ]
+}

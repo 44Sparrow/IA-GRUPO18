@@ -1,61 +1,36 @@
 import json
-
-from src.ambiente.dinamica import AmbienteDinamico
 from src.ambiente.grafo import Grafo
+from src.simulador.motor import Simulador
+from src.agentes.drone import Drone
+from src.agentes.intruso import Intruso
+from src.ia.coordenacao import CoordenadorCooperativo
+from src.ia.procura import procura_a_estrela, criar_heuristica
 
-CENARIOS = {
-    "1": ("Simples", "config/cenario_simples.json"),
-    "2": ("Complexo", "config/cenario_complexo.json"),
-}
+with open("config/cenario_complexo.json", "r", encoding="utf-8") as f:
+    dados = json.load(f)
 
-def escolher_cenario():
-    print("Escolhe o cenário:")
-    for opcao, (nome, _) in CENARIOS.items():
-        print(f"{opcao} - {nome}")
-    while True:
-        escolha = input("Opção: ").strip()
-        if escolha in CENARIOS:
-            return CENARIOS[escolha]
-        print("Opção inválida. Escolha 1 ou 2.")
+grafo = Grafo.carregar_dados(dados)
+h = criar_heuristica("marcos", grafo)
 
-def main():
-    nome, caminho = escolher_cenario()
+drones = [
+    Drone("D1", "corredor_norte_3", velocidade=1, autonomia=20, custo_operacional=1.0, alcance_detecao=5),
+    Drone("D2", "corredor_saida", velocidade=2, autonomia=15, custo_operacional=2.0, alcance_detecao=5),
+]
+intrusos = [
+    Intruso("I1", "entrada", velocidade=1, perfil="ganancioso"),
+    Intruso("I2", "entrada", velocidade=1, perfil="cauteloso"),
+]
 
-    with open(caminho, encoding="utf-8") as arquivo:
-        dados = json.load(arquivo)
-
-    grafo = Grafo.carregar_json(caminho)
-    eventos = dados.get("eventos", [])
-    ambiente = AmbienteDinamico(grafo, eventos)
-
-    print(f"\nA execução do cenário '{nome}'.")
-
-    ultimo_instante = max(
-     (evento["instante"] for evento in eventos),
-     default=0
+coord = CoordenadorCooperativo(algoritmo=procura_a_estrela, heuristica=h)
+sim = Simulador(
+    grafo=grafo,
+    drones=drones,
+    intrusos=intrusos,
+    bens=dados["bens"],
+    estacoes=dados["estacoes_recarga"],
+    eventos=dados["eventos"],
+    coordenador=coord,
 )
 
-    for _ in range(ultimo_instante):
-        instante = ambiente.avancar()
-
-        for evento in eventos:
-            if evento["instante"] == instante:
-                destinos = [
-                    ligacao["destino"]
-                    for ligacao in grafo.vizinhos(evento["origem"])
-                ]
-                estado = (
-                    "disponível"
-                    if evento["destino"] in destinos
-                    else "bloqueada"
-                )
-                print(
-                    f"Instante {instante}: "
-                    f"{evento['origem']} -> {evento['destino']} "
-                    f"{estado}"
-                )
-
-
-if __name__ == "__main__":
-    main()
-                    
+resultado = sim.executar()
+print(resultado)

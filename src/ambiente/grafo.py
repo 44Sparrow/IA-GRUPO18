@@ -110,8 +110,10 @@ class Grafo:
             raise ValueError("Um ou ambos os locais não existem.")
 
         ligacao_encontrada = False
+        estava_disponivel = None
         for ligacao in self.ligacoes[origem]:
             if ligacao["destino"] == destino:
+                estava_disponivel = ligacao["disponivel"]
                 ligacao["disponivel"] = disponivel
                 ligacao_encontrada = True
                 break
@@ -122,6 +124,11 @@ class Grafo:
         for ligacao in self.ligacoes[destino]:
             if ligacao["destino"] == origem:
                 ligacao["disponivel"] = disponivel
+
+        if estava_disponivel and not disponivel:
+            chave = frozenset((origem, destino))
+            self.fechos[chave] = self.fechos.get(chave, 0) + 1
+            
     
     def esta_disponivel(self, origem, destino):
         for ligacao in self.ligacoes[origem]:

@@ -1,0 +1,93 @@
+{
+  "nome": "Cenario Grande Altamente Dinamico",
+  "dimensoes": {
+    "largura": 10,
+    "altura": 10
+  },
+  "locais": [
+    {"id": "entrada", "tipo": "entrada", "posicao": {"x": 0, "y": 5}},
+    {"id": "c1", "tipo": "corredor", "posicao": {"x": 2, "y": 5}},
+    {"id": "c2", "tipo": "corredor", "posicao": {"x": 4, "y": 5}},
+    {"id": "c3", "tipo": "corredor", "posicao": {"x": 6, "y": 5}},
+    {"id": "c4", "tipo": "corredor", "posicao": {"x": 8, "y": 5}},
+    {"id": "n1", "tipo": "corredor", "posicao": {"x": 2, "y": 3}},
+    {"id": "n2", "tipo": "corredor", "posicao": {"x": 4, "y": 3}},
+    {"id": "n3", "tipo": "corredor", "posicao": {"x": 6, "y": 3}},
+    {"id": "n4", "tipo": "corredor", "posicao": {"x": 8, "y": 3}},
+    {"id": "s1", "tipo": "corredor", "posicao": {"x": 2, "y": 7}},
+    {"id": "s2", "tipo": "corredor", "posicao": {"x": 4, "y": 7}},
+    {"id": "s3", "tipo": "corredor", "posicao": {"x": 6, "y": 7}},
+    {"id": "s4", "tipo": "corredor", "posicao": {"x": 8, "y": 7}},
+    {"id": "sala_n1", "tipo": "sala", "posicao": {"x": 2, "y": 1}},
+    {"id": "sala_n2", "tipo": "sala", "posicao": {"x": 6, "y": 1}},
+    {"id": "sala_s1", "tipo": "sala", "posicao": {"x": 2, "y": 9}},
+    {"id": "sala_s2", "tipo": "sala", "posicao": {"x": 6, "y": 9}},
+    {"id": "saida_norte", "tipo": "saida", "posicao": {"x": 9, "y": 3}},
+    {"id": "saida_central", "tipo": "saida", "posicao": {"x": 9, "y": 5}},
+    {"id": "saida_sul", "tipo": "saida", "posicao": {"x": 9, "y": 7}}
+  ],
+  "ligacoes": [
+    {"origem": "entrada", "destino": "c1", "custo": 2, "bidirecional": true},
+    {"origem": "c1", "destino": "c2", "custo": 2, "bidirecional": true},
+    {"origem": "c2", "destino": "c3", "custo": 2, "bidirecional": true},
+    {"origem": "c3", "destino": "c4", "custo": 2, "bidirecional": true},
+    {"origem": "c4", "destino": "saida_central", "custo": 1, "bidirecional": true},
+    {"origem": "c1", "destino": "n1", "custo": 2, "bidirecional": true},
+    {"origem": "n1", "destino": "n2", "custo": 2, "bidirecional": true},
+    {"origem": "n2", "destino": "n3", "custo": 2, "bidirecional": true},
+    {"origem": "n3", "destino": "n4", "custo": 2, "bidirecional": true},
+    {"origem": "n4", "destino": "saida_norte", "custo": 1, "bidirecional": true},
+    {"origem": "c2", "destino": "n2", "custo": 2, "bidirecional": true},
+    {"origem": "c3", "destino": "n3", "custo": 2, "bidirecional": true},
+    {"origem": "c4", "destino": "n4", "custo": 2, "bidirecional": true},
+    {"origem": "c1", "destino": "s1", "custo": 2, "bidirecional": true},
+    {"origem": "s1", "destino": "s2", "custo": 2, "bidirecional": true},
+    {"origem": "s2", "destino": "s3", "custo": 2, "bidirecional": true},
+    {"origem": "s3", "destino": "s4", "custo": 2, "bidirecional": true},
+    {"origem": "s4", "destino": "saida_sul", "custo": 1, "bidirecional": true},
+    {"origem": "c2", "destino": "s2", "custo": 2, "bidirecional": true},
+    {"origem": "c3", "destino": "s3", "custo": 2, "bidirecional": true},
+    {"origem": "c4", "destino": "s4", "custo": 2, "bidirecional": true},
+    {"origem": "n1", "destino": "sala_n1", "custo": 2, "bidirecional": true},
+    {"origem": "n3", "destino": "sala_n2", "custo": 2, "bidirecional": true},
+    {"origem": "s1", "destino": "sala_s1", "custo": 2, "bidirecional": true},
+    {"origem": "s3", "destino": "sala_s2", "custo": 2, "bidirecional": true}
+  ],
+  "portas": [
+    {"id": "p_c2_c3", "origem": "c2", "destino": "c3", "aberta": true},
+    {"id": "p_n2_n3", "origem": "n2", "destino": "n3", "aberta": true},
+    {"id": "p_s2_s3", "origem": "s2", "destino": "s3", "aberta": true}
+  ],
+  "barreiras": [
+    {"id": "b_c3_c4", "origem": "c3", "destino": "c4", "ativa": false},
+    {"id": "b_n3_n4", "origem": "n3", "destino": "n4", "ativa": false},
+    {"id": "b_s3_s4", "origem": "s3", "destino": "s4", "ativa": false}
+  ],
+  "estacoes_recarga": [
+    {"id": "rec_1", "local": "c1"},
+    {"id": "rec_2", "local": "c3"},
+    {"id": "rec_3", "local": "n4"}
+  ],
+  "bens": [
+    {"id": "bem_n1", "local": "sala_n1", "valor": 150, "recolhido": false},
+    {"id": "bem_n2", "local": "sala_n2", "valor": 400, "recolhido": false},
+    {"id": "bem_s1", "local": "sala_s1", "valor": 180, "recolhido": false},
+    {"id": "bem_s2", "local": "sala_s2", "valor": 320, "recolhido": false}
+  ],
+  "eventos": [
+    {"instante": 2, "origem": "c2", "destino": "c3", "disponivel": false},
+    {"instante": 3, "origem": "n2", "destino": "n3", "disponivel": false},
+    {"instante": 4, "origem": "s2", "destino": "s3", "disponivel": false},
+    {"instante": 5, "origem": "c2", "destino": "c3", "disponivel": true},
+    {"instante": 6, "origem": "c3", "destino": "c4", "disponivel": false},
+    {"instante": 7, "origem": "n3", "destino": "n4", "disponivel": false},
+    {"instante": 8, "origem": "n2", "destino": "n3", "disponivel": true},
+    {"instante": 9, "origem": "s3", "destino": "s4", "disponivel": false},
+    {"instante": 10, "origem": "s2", "destino": "s3", "disponivel": true},
+    {"instante": 11, "origem": "c2", "destino": "c3", "disponivel": false},
+    {"instante": 12, "origem": "c3", "destino": "c4", "disponivel": true},
+    {"instante": 13, "origem": "n3", "destino": "n4", "disponivel": true},
+    {"instante": 14, "origem": "s3", "destino": "s4", "disponivel": true},
+    {"instante": 15, "origem": "c2", "destino": "c3", "disponivel": true}
+  ]
+}
