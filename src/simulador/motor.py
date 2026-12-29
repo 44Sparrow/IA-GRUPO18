@@ -86,7 +86,7 @@ class Simulador:
         capturados = sum(1 for i in self.intrusos if i.estado == "capturado")
         fugiram = sum(1 for i in self.intrusos if i.estado == "fugiu")
         custo_total = sum(d.custo_total for d in self.drones)
-        valor_roubado = sum(i.valor_recolhido for i in self.intrusos)
+        valor_roubado = sum(i.valor_recolhido for i in self.intrusos if i.estado == "fugiu")
         return {
             "instantes": self.ambiente.instante,
             "total_intrusos": total_intrusos,

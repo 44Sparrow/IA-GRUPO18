@@ -60,7 +60,7 @@ class Drone(Agente):
         if self.destino_em_transito is not None:
             return False
         for estacao in estacoes:
-            if(estacao["local"] == self.local and estacao.get("disponivel", True)):
+            if(estacao["local"] == self.local and estacao.get("disponivel", True) and self.bateria < self.autonomia):
                 self.bateria = self.autonomia
                 self.estado = "disponivel"
                 return True
