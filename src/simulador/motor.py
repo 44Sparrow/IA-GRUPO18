@@ -1,4 +1,5 @@
 import functools
+import random
 
 from src.ambiente.dinamica import AmbienteDinamico
 
@@ -14,13 +15,17 @@ class Simulador:
         eventos,
         coordenador,
         max_passos=50,
+        prob_dinamica=0.0,
+        seed=0,
     ):
         self.grafo = grafo
         self.drones = drones
         self.intrusos = intrusos
         self.bens = bens
         self.estacoes = estacoes
-        self.ambiente = AmbienteDinamico(grafo, eventos, estacoes=estacoes)
+        # seed fixa -> a mesma sequência de portas aleatórias (experiências reprodutíveis)
+        self.ambiente = AmbienteDinamico(grafo, eventos, prob_dinamica=prob_dinamica,
+                                         rng=random.Random(seed), estacoes=estacoes)
         self.coordenador = coordenador
         self.max_passos = max_passos
         self.estatisticas = {"expandidos": 0}
@@ -131,5 +136,6 @@ class Simulador:
             "valor_roubado": valor_roubado,
             "nos_expandidos": self.estatisticas["expandidos"],
             "replaneamentos": sum(d.replaneamentos for d in self.drones),
+            "alteracoes_topologia": self.ambiente.alteracoes,
             "capturas": self.historico,
         }
