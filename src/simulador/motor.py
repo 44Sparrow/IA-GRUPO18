@@ -1,3 +1,5 @@
+import functools
+
 from src.ambiente.dinamica import AmbienteDinamico
 
 
@@ -18,21 +20,41 @@ class Simulador:
         self.intrusos = intrusos
         self.bens = bens
         self.estacoes = estacoes
-        self.ambiente = AmbienteDinamico(grafo, eventos)
+        self.ambiente = AmbienteDinamico(grafo, eventos, estacoes=estacoes)
         self.coordenador = coordenador
         self.max_passos = max_passos
         self.estatisticas = {"expandidos": 0}
         self.historico = []
 
-    def _verificar_capturas(self):
+    @staticmethod
+    def _apanhou(drone, intruso, visitados_drone, visitados_intruso, inicio_drone):
+        """Regras de captura num instante (os intrusos movem-se antes dos drones):
+          1. drone e intruso parados no mesmo nó;
+          2. o drone passou pelo nó onde o intruso está parado;
+          3. o intruso passou pelo nó onde o drone estava no início do instante;
+          4. cruzam-se na mesma aresta, em sentidos opostos."""
+        drone_no_no = drone.destino_em_transito is None
+        intruso_no_no = intruso.destino_em_transito is None
+        if drone_no_no and intruso_no_no and drone.local == intruso.local:
+            return True
+        if intruso_no_no and intruso.local in visitados_drone:
+            return True
+        if inicio_drone is not None and inicio_drone in visitados_intruso:
+            return True
+        return (not drone_no_no and not intruso_no_no
+                and drone.destino_em_transito == intruso.local
+                and intruso.destino_em_transito == drone.local)
+
+    def _verificar_capturas(self, visitados_drones, visitados_intrusos, inicio_drones):
         capturados = []
         for drone in self.drones:
-            if drone.bateria <= 0 or drone.destino_em_transito is not None:
+            if drone.bateria <= 0:
                 continue
             for intruso in self.intrusos:
-                if intruso.estado != "ativo" or intruso.destino_em_transito is not None:
+                if intruso.estado != "ativo":
                     continue
-                if drone.local == intruso.local:
+                if self._apanhou(drone, intruso, visitados_drones[drone.id],
+                                 visitados_intrusos.get(intruso.id, []), inicio_drones[drone.id]):
                     intruso.estado = "capturado"
                     capturados.append((drone.id, intruso.id, self.ambiente.instante))
         return capturados
@@ -42,11 +64,12 @@ class Simulador:
             instante = self.ambiente.avancar()
 
             # 1. Intrusos decidem e movem-se
+            visitados_intrusos = {}
             for intruso in self.intrusos:
                 if intruso.estado != "ativo":
                     continue
                 intruso.decidir(self.grafo, self.bens, self.drones)
-                intruso.mover(self.grafo)
+                visitados_intrusos[intruso.id] = intruso.mover(self.grafo)
                 intruso.recolher_bens(self.bens)
                 intruso.verificar_fuga(self.grafo)
 
@@ -66,12 +89,23 @@ class Simulador:
                 self.estacoes,
                 estatisticas=self.estatisticas,
             )
+            # quando um drone replaneia sozinho (porta fechada) usa o mesmo
+            # algoritmo e heurística do coordenador, e os nós contam
+            algoritmo_drones = functools.partial(
+                self.coordenador.algoritmo,
+                heuristica=self.coordenador.heuristica,
+                estatisticas=self.estatisticas,
+            )
+            inicio_drones = {
+                d.id: d.local if d.destino_em_transito is None else None for d in self.drones
+            }
+            visitados_drones = {}
             for drone in self.drones:
-                drone.mover(self.grafo, algoritmo=self.coordenador.algoritmo)
+                visitados_drones[drone.id] = drone.mover(self.grafo, algoritmo=algoritmo_drones)
                 drone.recarregar(self.estacoes)
 
             # 4. Capturas
-            capturas = self._verificar_capturas()
+            capturas = self._verificar_capturas(visitados_drones, visitados_intrusos, inicio_drones)
             if capturas:
                 self.historico.extend(capturas)
 
@@ -96,5 +130,6 @@ class Simulador:
             "custo_operacional_total": custo_total,
             "valor_roubado": valor_roubado,
             "nos_expandidos": self.estatisticas["expandidos"],
+            "replaneamentos": sum(d.replaneamentos for d in self.drones),
             "capturas": self.historico,
         }

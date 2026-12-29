@@ -12,6 +12,7 @@ class Agente:
         self.distancia_percorrida = 0
         self.destino_em_transito = None
         self.distancia_restante = 0
+        self.replaneamentos = 0
     
     def planear(self, grafo, objetivo, algoritmo=procura_a_estrela):
         self.objetivo = objetivo
@@ -34,6 +35,8 @@ class Agente:
                 if self.objetivo is None or self.local == self.objetivo:
                     break
                 if not self.caminho or not grafo.ligacao_disponivel(self.local, self.caminho[0]):
+                    if self.caminho:
+                        self.replaneamentos += 1
                     if not self.planear(grafo, self.objetivo, algoritmo):
                         break
                 destino = self.caminho.pop(0)
