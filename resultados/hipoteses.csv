@@ -1,7 +1,7 @@
-hipotese,descricao,metrica,grupo_a,media_a,grupo_b,media_b,n,t,valor_p,significativo_5%
-H1,Mais drones aumentam a taxa de captura,taxa_captura,n_drones=1,0.6458,n_drones=3,0.9174,7680/7680,-44.934,0.0,sim
-H2a,A estratégia cooperativa reduz o custo operacional,custo_operacional_total,coordenador=direto,14.7762,coordenador=cooperativo,18.6511,11520/11520,-14.539,0.0,sim
-H2b,A estratégia cooperativa não perde capturas,taxa_captura,coordenador=direto,0.919,coordenador=cooperativo,0.7093,11520/11520,44.515,0.0,sim
-H3,"Com dinâmica alta, a heurística de estabilidade replaneia menos que Manhattan (A*)",replaneamentos,heuristica=manhattan,0.0778,heuristica=estabilidade,0.0861,1440/1440,-0.737,0.4609,não
-H3b,A heurística de Marcos expande menos nós que Manhattan (A*),nos_expandidos,heuristica=manhattan,25.7403,heuristica=marcos,24.8816,2880/2880,1.451,0.1468,não
-H4,Intrusos cautelosos são mais difíceis de capturar que gananciosos,taxa_captura,perfil_intrusos=ganancioso,0.9115,perfil_intrusos=cauteloso,0.6802,7680/7680,37.107,0.0,sim
+hipotese,descricao,metrica,grupo_a,media_a,ic95_a,grupo_b,media_b,ic95_b,intervalos_sobrepostos,diferenca_significativa
+H1,Mais drones aumentam a taxa de captura,taxa_captura,n_drones=1,0.8474,0.0075,n_drones=3,0.9956,0.0013,não,sim
+H2a,A estratégia cooperativa reduz o custo operacional,custo_operacional_total,coordenador=direto,14.7498,0.2339,coordenador=cooperativo,14.8116,0.2612,sim,não
+H2b,A estratégia cooperativa não perde capturas,taxa_captura,coordenador=direto,0.9456,0.0038,coordenador=cooperativo,0.9452,0.0039,sim,não
+H3,"Com dinâmica alta, a heurística de estabilidade replaneia menos que Manhattan (A*)",replaneamentos,heuristica=manhattan,0.0889,0.0168,heuristica=estabilidade,0.0979,0.0173,sim,não
+H3b,A heurística de Marcos expande menos nós que Manhattan (A*),nos_expandidos,heuristica=manhattan,19.9962,0.5865,heuristica=marcos,19.4337,0.5693,sim,não
+H4,Intrusos cautelosos são mais difíceis de capturar que gananciosos,taxa_captura,perfil_intrusos=ganancioso,0.9781,0.0033,perfil_intrusos=cauteloso,0.9172,0.0062,não,sim

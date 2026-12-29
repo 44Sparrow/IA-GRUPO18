@@ -76,7 +76,6 @@ class Simulador:
                 intruso.decidir(self.grafo, self.bens, self.drones)
                 visitados_intrusos[intruso.id] = intruso.mover(self.grafo)
                 intruso.recolher_bens(self.bens)
-                intruso.verificar_fuga(self.grafo)
 
             # 2. Drones detetam intrusos
             intrusos_ativos = [i for i in self.intrusos if i.estado == "ativo"]
@@ -114,7 +113,12 @@ class Simulador:
             if capturas:
                 self.historico.extend(capturas)
 
-            # 5. Condição de paragem
+            # 5. Fugas: só depois das capturas, para que um drone que guarda
+            #    uma saída apanhe o intruso que lá chega
+            for intruso in self.intrusos:
+                intruso.verificar_fuga(self.grafo)
+
+            # 6. Condição de paragem
             if not any(i.estado == "ativo" for i in self.intrusos):
                 break
 
